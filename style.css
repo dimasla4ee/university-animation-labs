@@ -45,8 +45,12 @@ header {
     border: 1px solid white;
 
     &:hover {
-       cursor: pointer; 
+        cursor: pointer;
     }
+}
+
+.nav__link {
+    text-decoration: none;
 }
 
 .nav__container {
@@ -62,6 +66,10 @@ header {
     gap: 20px;
     max-width: 60vw;
     width: min(900px, 90vw);
+
+    &:has(.card:hover, .card:focus-visible) .card:not(:hover, :focus-visible) {
+        opacity: 0.6;
+    }
 }
 
 .card__image {
@@ -97,9 +105,13 @@ header {
 .card {
     background-color: var(--bg);
 
-    transition: background-color 0.5s;
+    transition:
+        background-color 0.5s,
+        opacity 0.3s,
+        transform 0.3s;
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
         --bg: white;
     }
 }
@@ -186,6 +198,7 @@ body.modal-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .card,
     .modal,
     .modal__content {
         transition: none;
