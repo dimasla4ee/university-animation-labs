@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+    <meta title="Каталог | ЦВЕТИК">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+
+<!-- TODO: Настройте CSS transition для наведения и фокуса карточек;
+    используйте transform и opacity. -->
+<!-- TODO: Создайте @keyframes для появления карточек с задержкой через animation-delay. -->
+<!-- TODO: Реализуйте открытие и закрытие модального окна кнопками и клавишей Escape;
+    возвращайте фокус на кнопку открытия. -->
+<!-- TODO: Добавьте индикатор загрузки и переключатель состояния через classList.
+    Учтите prefers-reduced-motion. -->
+<!-- TODO: Проверьте ширину 360 и 1280 px,
+    управление клавиатурой и отсутствие горизонтальной прокрутки. -->
+
+<body>
+    <header>
+        <div class="header__title on-body sans-serif bold">ЦВЕТИК.</div>
+        <nav class="nav__container on-body sans-serif thin">
+            <a class="nav__link">Каталог</a>
+            <a class="nav__link">О нас</a>
+            <a class="nav__link">Контакты</a>
+        </nav>
+        <button class="header__button on-body sans-serif thin" id="openModal" type="button">Напишите нам</button>
+    </header>
+
+    <div class="card__grid">
+        <div class="card rose">
+            <div class="card__image">
+                <img src="./resources/images/rose.png">
+                <div class="card__title">Оранжевая роза</div>
+            </div>
+        </div>
+
+        <div class="card sunflower">
+            <div class="card__image">
+                <img src="./resources/images/sunflower.png">
+                <div class="card__title">Жёлтый подсолнух</div>
+
+            </div>
+        </div>
+
+        <div class="card daisy">
+            <div class="card__image">
+                <img src="./resources/images/daisy.png">
+                <div class="card__title">Алый мак</div>
+
+            </div>
+        </div>
+
+        <div class="card orchid">
+            <div class="card__image">
+                <img src="./resources/images/orchid.png">
+                <div class="card__title">Фиолетовая орхидея</div>
+
+            </div>
+        </div>
+
+        <div class="card hydrangea">
+            <div class="card__image">
+                <img src="./resources/images/hydrangea.png">
+                <div class="card__title">Синяя гортензия</div>
+
+            </div>
+        </div>
+
+        <div class="card tulip">
+            <div class="card__image">
+                <img src="./resources/images/tulip.png">
+                <div class="card__title">Ярко-розовый тюльпан</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal__overlay" data-close></div>
+
+        <div class="modal__content">
+            <h2 class="modal__title" id="modalTitle">Напишите нам</h2>
+            <p>Ой! Проблема на нашей стороне. Попробуйте позже!</p>
+
+            <button class="modal__close" type="button" data-close aria-label="Закрыть">×</button>
+        </div>
+    </div>
+
+
+</body>
+
+</html>
