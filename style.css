@@ -104,9 +104,9 @@ header {
 }
 
 .card {
+    position: relative;
     background-color: var(--bg);
     animation-delay: calc((sibling-index() - 1) * 0.2s);
-
     transition:
         background-color 0.5s,
         opacity 0.3s,
@@ -152,7 +152,9 @@ header {
 
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.25s, visibility 0.25s;
+    transition:
+        opacity 0.25s,
+        visibility 0.25s;
 }
 
 .modal.is-open {
@@ -217,8 +219,97 @@ body.modal-open {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
 
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(0, 0, 0, 0.10) 35%,
+            rgba(0, 0, 0, 0.18) 50%,
+            rgba(0, 0, 0, 0.10) 65%,
+            transparent 100%);
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+
+    opacity: 0;
+    transition: opacity 0.35s ease;
+
+    animation: skeleton-shimmer 1.5s ease-in-out infinite alternate;
+    animation-play-state: paused;
+}
+
+.card.is-loading::before {
+    opacity: 1;
+    animation-play-state: running;
+}
+
+@keyframes skeleton-shimmer {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: 0% 0;
+    }
+}
+
+.card__image img,
+.card__title {
+    transition:
+        opacity 0.6s ease,
+        transform 0.8s ease;
+}
+
+.card.is-loading .card__image img {
+    opacity: 0;
+    transform: scale(1.28);
+    transform-origin: bottom;
+}
+
+.card.is-loading .card__title {
+    opacity: 0;
+}
+
+.card.is-loaded .card__image img {
+    opacity: 1;
+    transform: scale(1.2);
+    transform-origin: bottom;
+}
+
+.card.is-loaded .card__title {
+    opacity: 1;
+}
+
+.card.is-error .card__image img {
+    opacity: 0;
+}
+
+.card.is-error .card__title::after {
+    content: " — ошибка загрузки";
+    opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card.is-loading::before {
+        animation: none;
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .card.is-loading .card__image img {
+        transform: scale(1.2);
+    }
+
+    .card::before {
+        animation: none;
+        background: rgba(0, 0, 0, 0.12);
+    }
+
+    .card__image img,
+    .card__title,
     .card,
     .modal,
     .modal__content {
