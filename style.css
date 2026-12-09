@@ -105,6 +105,7 @@ header {
 
 .card {
     background-color: var(--bg);
+    animation-delay: calc((sibling-index() - 1) * 0.2s);
 
     transition:
         background-color 0.5s,
@@ -114,30 +115,6 @@ header {
     &:hover,
     &:focus-visible {
         --bg: white;
-    }
-
-    &:nth-child(1) {
-        --delay: 1;
-    }
-
-    &:nth-child(2) {
-        --delay: 2;
-    }
-
-    &:nth-child(3) {
-        --delay: 3;
-    }
-
-    &:nth-child(4) {
-        --delay: 4;
-    }
-
-    &:nth-child(5) {
-        --delay: 5;
-    }
-
-    &:nth-child(6) {
-        --delay: 6;
     }
 }
 
@@ -226,7 +203,6 @@ body.modal-open {
     animation-name: fadeIn;
     animation-duration: 0.8s;
     animation-fill-mode: backwards;
-    animation-delay: calc(var(--delay) * 0.2s);
 }
 
 @keyframes fadeIn {
