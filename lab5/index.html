@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="description" content="Interactive Web Animations Showcase" />
+		<title>Web Animations</title>
+	</head>
+	<body>
+		<div id="app">
+			<header>
+				<nav>
+					<a href="#hero" class="logo">Web Animations</a>
+
+					<div class="nav-links">
+						<a href="#gsap">GSAP</a>
+						<a href="#svg">SVG</a>
+						<a href="#three">Three.js</a>
+					</div>
+				</nav>
+			</header>
+
+			<main>
+				<section id="hero">
+					<h1>WEB ANIMATIONS</h1>
+					<p>Explore the world of interactive motion.</p>
+					<a href="#gsap" class="hero-button">Explore animations</a>
+				</section>
+
+				<section id="gsap">
+					<h2>GSAP ANIMATIONS</h2>
+					<p class="section-description">Explore the possibilities of motion.</p>
+
+					<div class="animation-grid">
+						<div class="animation-card">
+							<span>01</span>
+							<h3>Scroll Animations</h3>
+							<p>Elements appear as you scroll.</p>
+						</div>
+
+						<div class="animation-card">
+							<span>02</span>
+							<h3>Timeline</h3>
+							<p>Sequential animations with GSAP.</p>
+						</div>
+
+						<div class="animation-card">
+							<span>03</span>
+							<h3>Interactive Motion</h3>
+							<p>Animations triggered by interaction.</p>
+						</div>
+					</div>
+				</section>
+
+				<section id="svg">
+					<h2>SVG INFOGRAPHICS</h2>
+					<p class="section-description">Interactive data visualization.</p>
+
+					<div class="chart">
+						<svg viewBox="0 0 600 300">
+							<g class="indicator">
+								<circle cx="100" cy="150" r="55"></circle>
+								<circle class="progress" cx="100" cy="150" r="55"></circle>
+								<text x="100" y="155" class="indicator-value">85%</text>
+								<text x="100" y="230">Efficiency</text>
+							</g>
+
+							<g class="indicator">
+								<circle cx="300" cy="150" r="55"></circle>
+								<circle class="progress" cx="300" cy="150" r="55"></circle>
+								<text x="300" y="155" class="indicator-value">64%</text>
+								<text x="300" y="230">Progress</text>
+							</g>
+
+							<g class="indicator">
+								<circle cx="500" cy="150" r="55"></circle>
+								<circle class="progress" cx="500" cy="150" r="55"></circle>
+								<text x="500" y="155" class="indicator-value">92%</text>
+								<text x="500" y="230">Quality</text>
+							</g>
+						</svg>
+					</div>
+
+					<div class="chart-buttons">
+						<button data-set="first">Dataset 1</button>
+						<button data-set="second">Dataset 2</button>
+						<button data-set="third">Dataset 3</button>
+					</div>
+				</section>
+
+				<section id="three">
+					<h2>THREE.JS SCENE</h2>
+					<p class="section-description">Explore an interactive 3D environment.</p>
+
+					<div class="scene-container">
+						<div id="scene"></div>
+
+						<div class="scene-controls">
+							<label>
+								Rotation speed
+								<input id="speed" type="range" min="0" max="3" step="0.1" value="0.5" />
+							</label>
+
+							<button id="pause">Pause</button>
+						</div>
+					</div>
+				</section>
+			</main>
+
+			<footer>
+				<p>Web Animations — Interactive Showcase</p>
+			</footer>
+		</div>
+
+		<script type="module" src="/src/main.js"></script>
+	</body>
+</html>
