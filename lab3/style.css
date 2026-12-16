@@ -1,0 +1,36 @@
+svg {
+	display: block;
+	width: 100%;
+	max-width: 600px;
+	margin: 0 auto;
+}
+
+.chart {
+	color: #000000;
+}
+
+.indicator {
+	transition: stroke-dashoffset 1.5s ease;
+}
+
+.indicator-value {
+	fill: #000000;
+	font-size: 24px;
+	font-weight: bold;
+}
+
+.indicator-label {
+	fill: #aaaaaa;
+	font-size: 14px;
+}
+
+.animated-line {
+	transition: stroke-dashoffset 1.5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.indicator,
+	.animated-line {
+		transition: none;
+	}
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>SVG Test</title>
+
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<svg viewBox="0 0 600 300" role="img" aria-labelledby="chart-title chart-description">
+			<title id="chart-title">Project statistics</title>
+			<desc id="chart-description">
+				Three circular indicators show efficiency, progress, and quality.
+			</desc>
+
+			<path
+				class="animated-line"
+				d="M 100 270 L 500 270"
+				fill="none"
+				stroke="#000000"
+				stroke-width="2"
+				stroke-dasharray="400"
+				stroke-dashoffset="400"
+			/>
+
+			<rect class="indicator-decoration" x="100" y="45" width="400" height="2" fill="#000000" />
+
+			<circle
+				class="indicator-bg"
+				cx="100"
+				cy="150"
+				r="55"
+				fill="none"
+				stroke="#444444"
+				stroke-width="10"
+			/>
+
+			<circle
+				class="indicator-bg"
+				cx="300"
+				cy="150"
+				r="55"
+				fill="none"
+				stroke="#444444"
+				stroke-width="10"
+			/>
+			<circle
+				class="indicator-bg"
+				cx="500"
+				cy="150"
+				r="55"
+				fill="none"
+				stroke="#444444"
+				stroke-width="10"
+			/>
+
+			<circle
+				class="indicator"
+				cx="100"
+				cy="150"
+				r="55"
+				fill="none"
+				stroke="#36B8A0"
+				stroke-width="10"
+				stroke-dasharray="345.6"
+				stroke-dashoffset="345.6"
+			/>
+
+			<circle
+				class="indicator-icon"
+				cx="100"
+				cy="65"
+				r="8"
+				fill="none"
+				stroke="#000000"
+				stroke-width="2"
+			/>
+			<circle class="indicator-icon" cx="100" cy="65" r="2" fill="#000000" />
+
+			<circle
+				class="indicator"
+				cx="300"
+				cy="150"
+				r="55"
+				fill="none"
+				stroke="#5B9FE8"
+				stroke-width="10"
+				stroke-dasharray="345.6"
+				stroke-dashoffset="345.6"
+			/>
+
+			<path
+				class="indicator-icon"
+				d="M 300 75 L 300 55 M 292 63 L 300 55 L 308 63"
+				fill="none"
+				stroke="#000000"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			/>
+
+			<circle
+				class="indicator"
+				cx="500"
+				cy="150"
+				r="55"
+				fill="none"
+				stroke="#D9A441"
+				stroke-width="10"
+				stroke-dasharray="345.6"
+				stroke-dashoffset="345.6"
+			/>
+
+			<path
+				class="indicator-icon"
+				d="M 485 65 L 495 75 L 515 50"
+				fill="none"
+				stroke="#000000"
+				stroke-width="3"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			/>
+
+			<text class="indicator-value" x="100" y="150" text-anchor="middle" dominant-baseline="middle">
+				85%
+			</text>
+
+			<text class="indicator-value" x="300" y="150" text-anchor="middle" dominant-baseline="middle">
+				64%
+			</text>
+			<text class="indicator-value" x="500" y="150" text-anchor="middle" dominant-baseline="middle">
+				92%
+			</text>
+
+			<text class="indicator-label" x="100" y="230" text-anchor="middle" dominant-baseline="middle">
+				Efficiency
+			</text>
+
+			<text class="indicator-label" x="300" y="230" text-anchor="middle" dominant-baseline="middle">
+				Progress
+			</text>
+			<text class="indicator-label" x="500" y="230" text-anchor="middle" dominant-baseline="middle">
+				Quality
+			</text>
+		</svg>
+
+		<div class="controls">
+			<button data-set="first">Set 1</button>
+			<button data-set="second">Set 2</button>
+			<button data-set="third">Set 3</button>
+		</div>
+		<script src="script.js"></script>
+	</body>
+</html>
