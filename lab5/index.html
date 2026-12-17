@@ -1,117 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="description" content="Interactive Web Animations Showcase" />
-		<title>Web Animations</title>
-	</head>
-	<body>
-		<div id="app">
-			<header>
-				<nav>
-					<a href="#hero" class="logo">Web Animations</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101116" />
+    <meta name="description" content="Интерактивная галерея веб-анимаций: CSS, GSAP, SVG и Three.js с объяснением реализации." />
+    <title>В движении — лаборатория веб-анимаций</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <nav class="nav shell" aria-label="Основная навигация">
+          <a href="#hero" class="logo"><span class="logo-mark">в.</span> лаборатория движения</a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Открыть меню"><span></span><span></span></button>
+          <div class="nav-links" id="nav-links">
+            <a href="#gsap">Карточки</a><a href="#svg">Инфографика</a><a href="#three">3D-сцена</a>
+          </div>
+        </nav>
+      </header>
 
-					<div class="nav-links">
-						<a href="#gsap">GSAP</a>
-						<a href="#svg">SVG</a>
-						<a href="#three">Three.js</a>
-					</div>
-				</nav>
-			</header>
+      <main>
+        <section id="hero" class="hero shell">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="status-dot"></span> Интерактивная лаборатория · выпуск 01</p>
+            <h1>Интерфейс<br />может <em>двигаться.</em></h1>
+            <p class="hero-lead">Небольшая галерея веб-анимаций — не только посмотреть, но и понять, как они устроены.</p>
+            <a href="#gsap" class="hero-button">Исследовать приёмы <span aria-hidden="true">↘</span></a>
+          </div>
+          <div class="hero-art" aria-label="Декоративная анимированная композиция">
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+            <div class="art-core">motion<br /><span>01 / 04</span></div>
+            <span class="art-tag tag-a">CSS</span><span class="art-tag tag-b">GSAP</span><span class="art-tag tag-c">SVG</span>
+            <span class="art-cross cross-a">✳</span><span class="art-cross cross-b">✳</span>
+          </div>
+          <div class="hero-foot"><span>Прокрути, чтобы увидеть приёмы</span><span>01 — 04</span></div>
+        </section>
 
-			<main>
-				<section id="hero">
-					<h1>WEB ANIMATIONS</h1>
-					<p>Explore the world of interactive motion.</p>
-					<a href="#gsap" class="hero-button">Explore animations</a>
-				</section>
+        <section id="gsap" class="section section-cards">
+          <div class="shell">
+            <div class="section-heading">
+              <div><p class="eyebrow">01 / Анимация интерфейса</p><h2>Движение<br /><em>с характером.</em></h2></div>
+              <p class="section-intro">Наведи курсор или нажми на карточки. Одно свойство — разные ощущения и задачи.</p>
+            </div>
+            <div class="animation-grid">
+              <article class="animation-card card-lift" tabindex="0"><div class="card-top"><span class="card-number">01</span><span class="motion-icon icon-lift">↗</span></div><h3>Мягкий подъём</h3><p>Подсказка: элемент интерактивен</p><div class="card-code"><b>Как сделано</b><span>CSS transition меняет transform и тень при :hover и :focus-visible.</span><code>translateY · ease-out</code></div></article>
+              <article class="animation-card card-spring" tabindex="0"><div class="card-top"><span class="card-number">02</span><span class="motion-icon icon-spring">↝</span></div><h3>Пружинящий отклик</h3><p>Нажми — почувствуй импульс</p><div class="card-code"><b>Как сделано</b><span>GSAP запускает короткую последовательность scale с упругим easing.</span><code>gsap · back.out</code></div></article>
+              <article class="animation-card card-glow" tabindex="0"><div class="card-top"><span class="card-number">03</span><span class="motion-icon icon-glow">✳</span></div><h3>Световой след</h3><p>Наведи, чтобы проявить свечение</p><div class="card-code"><b>Как сделано</b><span>Псевдоэлемент с градиентом плавно меняет opacity и положение.</span><code>CSS · radial-gradient</code></div></article>
+              <article class="animation-card card-reveal" tabindex="0"><div class="card-top"><span class="card-number">04</span><span class="motion-icon icon-reveal">▤</span></div><h3>Появление по скроллу</h3><p>Карточка входит в область просмотра</p><div class="card-code"><b>Как сделано</b><span>GSAP ScrollTrigger отслеживает секцию и проявляет карточки по очереди.</span><code>ScrollTrigger · stagger</code></div></article>
+              <article class="animation-card card-tilt" tabindex="0"><div class="card-top"><span class="card-number">05</span><span class="motion-icon icon-tilt">◇</span></div><h3>Наклон к курсору</h3><p>Наведи — карточка последует за тобой</p><div class="card-code"><b>Как сделано</b><span>Координаты указателя задают CSS-переменные для perspective-поворота.</span><code>rotateX · rotateY</code></div></article>
+              <article class="animation-card card-shine" tabindex="0"><div class="card-top"><span class="card-number">06</span><span class="motion-icon icon-shine">✦</span></div><h3>Блик по поверхности</h3><p>Небольшая деталь — живой материал</p><div class="card-code"><b>Как сделано</b><span>Анимированный градиент проходит через карточку при наведении.</span><code>background-position</code></div></article>
+            </div>
+            <p class="section-note"><span>↗</span> Все эффекты поддерживают клавиатурный фокус; при включённом reduced motion движение сокращается.</p>
+          </div>
+        </section>
 
-				<section id="gsap">
-					<h2>GSAP ANIMATIONS</h2>
-					<p class="section-description">Explore the possibilities of motion.</p>
+        <section id="svg" class="section section-chart">
+          <div class="shell">
+            <div class="section-heading">
+              <div><p class="eyebrow">02 / SVG и данные</p><h2>Цифры тоже<br /><em>оживают.</em></h2></div>
+              <p class="section-intro">Переключай наборы: значения и кольца обновляются вместе. SVG остаётся чётким при любом масштабе.</p>
+            </div>
+            <div class="chart-panel">
+              <div class="chart-meta"><span>Демонстрационные данные</span><span class="live-label"><i></i> Анимация активна</span></div>
+              <div class="chart" aria-live="polite">
+                <div class="indicator"><svg viewBox="0 0 120 120" role="img" aria-label="Прогресс показателя"><circle class="track" cx="60" cy="60" r="48"/><circle class="progress" cx="60" cy="60" r="48" pathLength="100"/></svg><div class="indicator-copy"><strong class="indicator-value">85%</strong><span>Вовлечение</span></div></div>
+                <div class="indicator"><svg viewBox="0 0 120 120" role="img" aria-label="Прогресс показателя"><circle class="track" cx="60" cy="60" r="48"/><circle class="progress" cx="60" cy="60" r="48" pathLength="100"/></svg><div class="indicator-copy"><strong class="indicator-value">64%</strong><span>Исследование</span></div></div>
+                <div class="indicator"><svg viewBox="0 0 120 120" role="img" aria-label="Прогресс показателя"><circle class="track" cx="60" cy="60" r="48"/><circle class="progress" cx="60" cy="60" r="48" pathLength="100"/></svg><div class="indicator-copy"><strong class="indicator-value">92%</strong><span>Завершение</span></div></div>
+              </div>
+              <div class="chart-buttons" role="group" aria-label="Выбрать набор данных"><button data-set="first" class="active">Обзор</button><button data-set="second">Вовлечённость</button><button data-set="third">Результаты</button></div>
+            </div>
+            <div class="explain-row"><span class="explain-mark">SVG</span><p><b>Как сделано</b> У каждого кольца один и тот же круговой контур. Атрибут <code>pathLength="100"</code> нормализует длину пути, а GSAP анимирует <code>stroke-dashoffset</code> до нужного процента.</p></div>
+          </div>
+        </section>
 
-					<div class="animation-grid">
-						<div class="animation-card">
-							<span>01</span>
-							<h3>Scroll Animations</h3>
-							<p>Elements appear as you scroll.</p>
-						</div>
-
-						<div class="animation-card">
-							<span>02</span>
-							<h3>Timeline</h3>
-							<p>Sequential animations with GSAP.</p>
-						</div>
-
-						<div class="animation-card">
-							<span>03</span>
-							<h3>Interactive Motion</h3>
-							<p>Animations triggered by interaction.</p>
-						</div>
-					</div>
-				</section>
-
-				<section id="svg">
-					<h2>SVG INFOGRAPHICS</h2>
-					<p class="section-description">Interactive data visualization.</p>
-
-					<div class="chart">
-						<svg viewBox="0 0 600 300">
-							<g class="indicator">
-								<circle cx="100" cy="150" r="55"></circle>
-								<circle class="progress" cx="100" cy="150" r="55"></circle>
-								<text x="100" y="155" class="indicator-value">85%</text>
-								<text x="100" y="230">Efficiency</text>
-							</g>
-
-							<g class="indicator">
-								<circle cx="300" cy="150" r="55"></circle>
-								<circle class="progress" cx="300" cy="150" r="55"></circle>
-								<text x="300" y="155" class="indicator-value">64%</text>
-								<text x="300" y="230">Progress</text>
-							</g>
-
-							<g class="indicator">
-								<circle cx="500" cy="150" r="55"></circle>
-								<circle class="progress" cx="500" cy="150" r="55"></circle>
-								<text x="500" y="155" class="indicator-value">92%</text>
-								<text x="500" y="230">Quality</text>
-							</g>
-						</svg>
-					</div>
-
-					<div class="chart-buttons">
-						<button data-set="first">Dataset 1</button>
-						<button data-set="second">Dataset 2</button>
-						<button data-set="third">Dataset 3</button>
-					</div>
-				</section>
-
-				<section id="three">
-					<h2>THREE.JS SCENE</h2>
-					<p class="section-description">Explore an interactive 3D environment.</p>
-
-					<div class="scene-container">
-						<div id="scene"></div>
-
-						<div class="scene-controls">
-							<label>
-								Rotation speed
-								<input id="speed" type="range" min="0" max="3" step="0.1" value="0.5" />
-							</label>
-
-							<button id="pause">Pause</button>
-						</div>
-					</div>
-				</section>
-			</main>
-
-			<footer>
-				<p>Web Animations — Interactive Showcase</p>
-			</footer>
-		</div>
-
-		<script type="module" src="/src/main.js"></script>
-	</body>
+        <section id="three" class="section section-three">
+          <div class="shell">
+            <div class="section-heading">
+              <div><p class="eyebrow">03 / Three.js</p><h2>Геометрия<br /><em>в движении.</em></h2></div>
+              <p class="section-intro">Покрути сцену мышью или пальцем. Здесь простые формы становятся маленькой интерактивной композицией.</p>
+            </div>
+            <div class="scene-frame"><div id="scene" aria-label="Интерактивная трёхмерная сцена"></div><div class="scene-caption"><span><i class="caption-dot"></i> Интерактивная сцена</span><span>Перетаскивай для вращения</span></div></div>
+            <div class="scene-info">
+              <div class="scene-explanation"><span class="explain-mark">3D</span><p><b>Как сделано</b> Three.js рисует геометрию в WebGL-canvas. OrbitControls добавляет вращение мышью, а цикл рендеринга обновляет сцену и поворот объектов.</p></div>
+              <div class="scene-controls"><label for="speed">Скорость вращения <output id="speed-value">0,5×</output></label><input id="speed" type="range" min="0" max="2" step="0.1" value="0.5" aria-label="Скорость вращения объектов"/><button id="pause" type="button">Пауза</button></div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="site-footer"><div class="shell"><a href="#hero" class="logo"><span class="logo-mark">в.</span> лаборатория движения</a><p>Сделано, чтобы изучать движение в вебе.</p><a href="#hero" class="back-top">Наверх ↑</a></div></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
