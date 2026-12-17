@@ -105,7 +105,7 @@ const speedInput = document.querySelector("#speed")
 const speedValue = document.querySelector("#speed-value")
 const pauseButton = document.querySelector("#pause")
 const scene = new THREE.Scene()
-scene.background = new THREE.Color("#111318")
+scene.background = new THREE.Color("#f0f1e9")
 const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100)
 camera.position.set(0, 1.1, 7.5)
 let renderer
@@ -147,7 +147,7 @@ if (renderer) {
   meshes.forEach((mesh) => group.add(mesh))
 
   const ambient = new THREE.AmbientLight(0xffffff, 1.3)
-  const keyLight = new THREE.PointLight(0xd4fb6a, 28, 14)
+  const keyLight = new THREE.PointLight(0xd4fb6a, 18, 14)
   keyLight.position.set(-2, 3, 4)
   const fillLight = new THREE.PointLight(0xa99cff, 22, 14)
   fillLight.position.set(3, -1, 2)
