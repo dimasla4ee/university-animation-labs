@@ -113,7 +113,8 @@
 							<p>При наведении на карточку по ней пробегает блик</p>
 							<div class="card-code">
 								<b>Реализация</b>
-								<span>Анимированный градиент, реализованный через псевдоэлемент, проходит через карточку при наведении.</span>
+								<span>Анимированный градиент, реализованный через псевдоэлемент, проходит через карточку
+									при наведении.</span>
 								<code>translateX</code>
 							</div>
 						</article>
@@ -125,15 +126,10 @@
 				<div class="shell">
 					<div class="section-heading">
 						<div>
-							<p class="eyebrow">02 / SVG и данные</p>
-							<h2>Цифры тоже<br /><em>оживают.</em></h2>
+							<h2>Круговые<br /><em>диаграммы.</em></h2>
 						</div>
-						<p class="section-intro">Переключай наборы: значения и кольца обновляются вместе. SVG остаётся
-							чётким при любом масштабе.</p>
 					</div>
 					<div class="chart-panel">
-						<div class="chart-meta"><span>Демонстрационные данные</span><span class="live-label"><i></i>
-								Анимация активна</span></div>
 						<div class="chart" aria-live="polite">
 							<div class="indicator"><svg viewBox="0 0 120 120" role="img"
 									aria-label="Прогресс показателя">
@@ -165,8 +161,11 @@
 								data-set="second">Вовлечённость</button><button data-set="third">Результаты</button>
 						</div>
 					</div>
-					<div class="explain-row"><span class="explain-mark">SVG</span>
-						<p><b>Как сделано</b> У каждого кольца один и тот же круговой контур. Атрибут
+					<div class="explain-row">
+						<span class="explain-mark">SVG</span>
+						<p>
+							<b>Реализация</b>
+							У каждого кольца один и тот же круговой контур. Атрибут
 							<code>pathLength="100"</code> нормализует длину пути, а GSAP анимирует
 							<code>stroke-dashoffset</code> до нужного процента.
 						</p>
