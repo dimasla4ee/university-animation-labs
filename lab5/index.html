@@ -178,18 +178,16 @@
 							<p class="eyebrow">03 / Three.js</p>
 							<h2>Геометрия<br /><em>в движении.</em></h2>
 						</div>
-						<p class="section-intro">Покрути сцену мышью или пальцем. Здесь простые формы становятся
-							маленькой интерактивной композицией.</p>
+						<p class="section-intro">Покрути сцену мышью или пальцем: это простой кубический домик с пирамидальной крышей и круглыми окнами на каждой стороне.</p>
 					</div>
 					<div class="scene-frame">
-						<div id="scene" aria-label="Интерактивная трёхмерная сцена"></div>
+						<div id="scene" aria-label="Интерактивная трёхмерная модель домика с круглыми окнами"></div>
 						<div class="scene-caption"><span><i class="caption-dot"></i> Интерактивная
 								сцена</span><span>Перетаскивай для вращения</span></div>
 					</div>
 					<div class="scene-info">
 						<div class="scene-explanation"><span class="explain-mark">3D</span>
-							<p><b>Как сделано</b> Three.js рисует геометрию в WebGL-canvas. OrbitControls добавляет
-								вращение мышью, а цикл рендеринга обновляет сцену и поворот объектов.</p>
+							<p><b>Как сделано</b> Корпус — BoxGeometry, крыша — четырёхгранная ConeGeometry, а окна — плоские CircleGeometry, ориентированные по нормалям четырёх стен. Все детали объединены в одну группу, поэтому при вращении дом не распадается. OrbitControls даёт осматривать модель мышью или касанием; ползунок регулирует скорость поворота группы, кнопка приостанавливает анимацию.</p>
 						</div>
 						<div class="scene-controls"><label for="speed">Скорость вращения <output
 									id="speed-value">0,5×</output></label><input id="speed" type="range" min="0" max="2"

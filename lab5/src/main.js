@@ -134,23 +134,57 @@ if (renderer) {
   controls.minDistance = 4
   controls.maxDistance = 11
   controls.enablePan = false
+  controls.target.set(0, 0.55, 0)
+  controls.update()
 
-  const group = new THREE.Group()
-  scene.add(group)
-  const materials = [
-    new THREE.MeshStandardMaterial({ color: 0xd4fb6a, roughness: 0.28, metalness: 0.15 }),
-    new THREE.MeshStandardMaterial({ color: 0xa99cff, roughness: 0.35, metalness: 0.22 }),
-    new THREE.MeshStandardMaterial({ color: 0x79d8cf, roughness: 0.3, metalness: 0.12 }),
+  const house = new THREE.Group()
+  scene.add(house)
+
+  const wallMaterial = new THREE.MeshStandardMaterial({
+    color: 0xd4fb6a,
+    roughness: 0.55,
+    metalness: 0.04,
+  })
+  const roofMaterial = new THREE.MeshStandardMaterial({
+    color: 0xa99cff,
+    roughness: 0.42,
+    metalness: 0.08,
+  })
+  const windowMaterial = new THREE.MeshStandardMaterial({
+    color: 0x79d8cf,
+    emissive: 0x174d46,
+    roughness: 0.24,
+    metalness: 0.12,
+  })
+
+  // Квадратный корпус и четырёхгранная пирамида, немного заходящая на стены.
+  const body = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), wallMaterial)
+  house.add(body)
+  const roof = new THREE.Mesh(
+    new THREE.ConeGeometry(1.52, 1.3, 4, 1, false, Math.PI / 4),
+    roofMaterial,
+  )
+  roof.position.y = 1.62
+  house.add(roof)
+
+  // На каждой вертикальной грани размещены два круглых окна.
+  const windowGeometry = new THREE.CircleGeometry(0.22, 32)
+  const windowSpecs = [
+    { x: -0.56, z: 1.012, rotationY: 0 },
+    { x: 0.56, z: 1.012, rotationY: 0 },
+    { x: -0.56, z: -1.012, rotationY: Math.PI },
+    { x: 0.56, z: -1.012, rotationY: Math.PI },
+    { x: 1.012, z: -0.56, rotationY: Math.PI / 2 },
+    { x: 1.012, z: 0.56, rotationY: Math.PI / 2 },
+    { x: -1.012, z: -0.56, rotationY: -Math.PI / 2 },
+    { x: -1.012, z: 0.56, rotationY: -Math.PI / 2 },
   ]
-  const meshes = [
-    new THREE.Mesh(new THREE.IcosahedronGeometry(0.95, 1), materials[0]),
-    new THREE.Mesh(new THREE.TorusKnotGeometry(0.57, 0.19, 100, 12), materials[1]),
-    new THREE.Mesh(new THREE.OctahedronGeometry(0.78, 0), materials[2]),
-  ]
-  meshes[0].position.set(-1.75, 0, 0)
-  meshes[1].position.set(0, 0.12, 0)
-  meshes[2].position.set(1.75, -0.05, 0)
-  meshes.forEach((mesh) => group.add(mesh))
+  windowSpecs.forEach(({ x, z, rotationY }) => {
+    const windowMesh = new THREE.Mesh(windowGeometry, windowMaterial)
+    windowMesh.position.set(x, 0.22, z)
+    windowMesh.rotation.y = rotationY
+    house.add(windowMesh)
+  })
 
   const ambient = new THREE.AmbientLight(0xffffff, 1.3)
   const keyLight = new THREE.PointLight(0xd4fb6a, 18, 14)
@@ -189,11 +223,7 @@ if (renderer) {
   renderer.setAnimationLoop(() => {
     const delta = Math.min(clock.getDelta(), 0.05)
     if (!paused && !reduceMotion) {
-      meshes.forEach((mesh, index) => {
-        mesh.rotation.x += delta * speed * (0.55 + index * 0.12)
-        mesh.rotation.y += delta * speed * (0.8 + index * 0.1)
-      })
-      group.rotation.y += delta * speed * 0.12
+      house.rotation.y += delta * speed * 0.22
     }
     controls.update()
     renderer.render(scene, camera)
