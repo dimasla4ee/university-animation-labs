@@ -188,29 +188,16 @@
 						</div>
 					</div>
 					<div class="scene-frame">
-						<div id="scene" aria-label="Интерактивный трёхмерный домик с тремя выпуклыми окнами и дверью">
+						<div id="scene" aria-label="Интерактивный трёхмерный домик с тремя выпуклыми окнами и дверью"></div>
+						<div class="scene-controls">
+							<label for="speed">Скорость вращения <output id="speed-value">0,5×</output></label>
+							<input id="speed" type="range" min="0" max="4" step="0.1" value="0.5" aria-label="Скорость вращения домика" />
+							<button id="pause" type="button">Пауза</button>
 						</div>
-						<div class="scene-caption"><span><i class="caption-dot"></i> Интерактивная
-								сцена</span><span>Перетаскивай для вращения</span></div>
 					</div>
 					<div class="scene-info">
 						<div class="scene-explanation"><span class="explain-mark">3D</span>
-							<p>
-								<b>Реализация</b>
-								Корпус собран из BoxGeometry, крыша — четырёхгранная ConeGeometry. На
-								трёх стенах установлены увеличенные выпуклые диски из LatheGeometry: профиль вращения
-								задаёт им округлую лицевую часть и толстый край. На четвёртой стене вместо окна — дверь
-								из скруглённого Shape, выдавленного через ExtrudeGeometry с фаской. Все детали входят в
-								одну группу и вращаются вместе. OrbitControls даёт осматривать модель мышью или
-								касанием; ползунок регулирует скорость поворота группы, кнопка приостанавливает
-								анимацию.
-							</p>
-						</div>
-						<div class="scene-controls">
-							<label for="speed">Скорость вращения <output id="speed-value">0,5×</output></label>
-							<input id="speed" type="range" min="0" max="2" step="0.1" value="0.5"
-								aria-label="Скорость вращения объектов" />
-							<button id="pause" type="button">Пауза</button>
+							<p><b>Реализация</b> Корпус собран из BoxGeometry, крыша — четырёхгранная ConeGeometry. На трёх стенах установлены увеличенные выпуклые диски из LatheGeometry: профиль вращения задаёт им округлую лицевую часть и толстый край. На четвёртой стене вместо окна — дверь из скруглённого Shape, выдавленного через ExtrudeGeometry с фаской. Все детали входят в одну группу и вращаются вместе. OrbitControls даёт осматривать модель мышью или касанием; ползунок регулирует скорость поворота группы, кнопка приостанавливает анимацию.</p>
 						</div>
 					</div>
 				</div>

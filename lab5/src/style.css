@@ -123,8 +123,7 @@ input {
     margin: 0 0 24px
 }
 
-.live-label i,
-.caption-dot {
+.live-label i {
     display: inline-block;
     width: 7px;
     height: 7px;
@@ -750,20 +749,6 @@ input {
     touch-action: none
 }
 
-.scene-caption {
-    display: flex;
-    justify-content: space-between;
-    padding: 13px 17px;
-    border-top: 1px solid #ffffff12;
-    color: #8b8e99;
-    font: 10px var(--mono)
-}
-
-.caption-dot {
-    width: 6px;
-    height: 6px
-}
-
 .scene-info {
     display: flex;
     align-items: center;
@@ -783,6 +768,15 @@ input {
     gap: 10px 14px;
     align-items: center;
     margin-top: 20px
+}
+
+.scene-frame .scene-controls {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 14px 20px;
+    border-top: 1px solid #20221d12;
+    background: #f8f8f3
 }
 
 .scene-controls label {
@@ -1125,12 +1119,7 @@ input {
         height: 320px
     }
 
-    .scene-caption {
-        font-size: 8px;
-        padding: 11px
-    }
-
-    .site-footer .shell {
+        .site-footer .shell {
         flex-wrap: wrap;
         gap: 15px
     }
@@ -1245,8 +1234,7 @@ body {
 }
 
 .status-dot,
-.live-label i,
-.caption-dot {
+.live-label i {
     background: #789d25;
     box-shadow: 0 0 12px #789d2540
 }
@@ -1392,11 +1380,6 @@ body {
 
 .scene-frame #scene {
     background: radial-gradient(ellipse at center, #fff, #e9eadf 75%)
-}
-
-.scene-caption {
-    border-top-color: #20221d12;
-    color: #696c64
 }
 
 .scene-controls label {
