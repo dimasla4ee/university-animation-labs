@@ -169,20 +169,65 @@ if (renderer) {
   roof.position.y = 1.62
   house.add(roof)
 
-  // По одному выпуклому окну точно в центре каждой вертикальной стены.
-  // Сфера частично утоплена в корпус, поэтому снаружи видна её выпуклая часть.
-  const windowGeometry = new THREE.SphereGeometry(0.24, 32, 24)
-  const windowSpecs = [
-    { x: 0, z: 0.91 },
-    { x: 0, z: -0.91 },
-    { x: 0.91, z: 0 },
-    { x: -0.91, z: 0 },
+  // Выпуклые окна-диски: профиль LatheGeometry задаёт выпуклый фасад
+  // и более толстый край, как у маленького круглого окошка-иллюминатора.
+  const windowProfile = [
+    new THREE.Vector2(0, -0.12),
+    new THREE.Vector2(0.3, -0.12),
+    new THREE.Vector2(0.38, -0.09),
+    new THREE.Vector2(0.42, -0.03),
+    new THREE.Vector2(0.42, 0.04),
+    new THREE.Vector2(0.38, 0.09),
+    new THREE.Vector2(0.3, 0.14),
+    new THREE.Vector2(0.18, 0.17),
+    new THREE.Vector2(0, 0.18),
   ]
-  windowSpecs.forEach(({ x, z }) => {
+  const windowGeometry = new THREE.LatheGeometry(windowProfile, 48)
+  const windowSpecs = [
+    { x: 0, z: -0.98, rotationX: -Math.PI / 2 },
+    { x: 0.98, z: 0, rotationZ: -Math.PI / 2 },
+    { x: -0.98, z: 0, rotationZ: Math.PI / 2 },
+  ]
+  windowSpecs.forEach(({ x, z, rotationX = 0, rotationZ = 0 }) => {
     const windowMesh = new THREE.Mesh(windowGeometry, windowMaterial)
     windowMesh.position.set(x, 0, z)
+    windowMesh.rotation.set(rotationX, 0, rotationZ)
     house.add(windowMesh)
   })
+
+  // Передняя дверь — скруглённый прямоугольник с фаской, выдавленный вперёд.
+  const doorShape = new THREE.Shape()
+  const left = -0.34
+  const right = 0.34
+  const bottom = -0.62
+  const top = 0.62
+  const corner = 0.07
+  doorShape.moveTo(left + corner, bottom)
+  doorShape.lineTo(right - corner, bottom)
+  doorShape.quadraticCurveTo(right, bottom, right, bottom + corner)
+  doorShape.lineTo(right, top - corner)
+  doorShape.quadraticCurveTo(right, top, right - corner, top)
+  doorShape.lineTo(left + corner, top)
+  doorShape.quadraticCurveTo(left, top, left, top - corner)
+  doorShape.lineTo(left, bottom + corner)
+  doorShape.quadraticCurveTo(left, bottom, left + corner, bottom)
+
+  const doorGeometry = new THREE.ExtrudeGeometry(doorShape, {
+    depth: 0.16,
+    bevelEnabled: true,
+    bevelSegments: 3,
+    bevelSize: 0.035,
+    bevelThickness: 0.035,
+    steps: 1,
+  })
+  const doorMaterial = new THREE.MeshStandardMaterial({
+    color: 0x6858c5,
+    roughness: 0.38,
+    metalness: 0.08,
+  })
+  const door = new THREE.Mesh(doorGeometry, doorMaterial)
+  door.position.set(0, -0.38, 0.94)
+  house.add(door)
 
   const ambient = new THREE.AmbientLight(0xffffff, 1.3)
   const keyLight = new THREE.PointLight(0xd4fb6a, 18, 14)
