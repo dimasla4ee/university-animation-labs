@@ -56,7 +56,7 @@
 							<p>Карточка входит в область просмотра</p>
 							<div class="card-code">
 								<b>Реализация</b>
-								<span>ScrollTrigger ждёт, пока карточка войдёт в экран. Затем GSAP меняет opacity и смещает её по Y; once не даёт запускать эффект повторно.</span>
+								<span>GSAP ScrollTrigger отслеживает видимость и добавляет класс is-visible.</span>
 								<code>ScrollTrigger</code>
 							</div>
 						</article>
@@ -67,7 +67,8 @@
 							<p>При фокусе и наведении карточка поднимается</p>
 							<div class="card-code">
 								<b>Реализация</b>
-								<span>При наведении или клавиатурном фокусе меняются translateY и тень. CSS transition задаёт длительность и плавность возврата.</span>
+								<span>CSS transform поднимает карточку
+									и накладывает тень при :focus-visible и :hover.</span>
 								<code>translateY и ease-in-out</code>
 							</div>
 						</article>
@@ -78,7 +79,7 @@
 							<p>При нажатии на карточку она подпрыгивает</p>
 							<div class="card-code">
 								<b>Реализация</b>
-								<span>Клик, Enter или пробел запускают gsap.fromTo: scale увеличивается до 1.055 с back.out, затем yoyo возвращает карточку.</span>
+								<span>GSAP изменяет scale карточки с упругим easing.</span>
 								<code>ease: "back.out"</code>
 							</div>
 						</article>
@@ -89,7 +90,7 @@
 							<p>При наведении на карточку появляется свечение</p>
 							<div class="card-code">
 								<b>Реализация</b>
-								<span>::before рисует radial-gradient в центре карточки. При наведении transition проявляет его от прозрачного до заметного; текст остаётся поверх.</span>
+								<span>Псевдоэлемент с градиентом плавно меняет opacity c 0 на 1 при наведении.</span>
 								<code>radial-gradient</code>
 							</div>
 						</article>
@@ -101,7 +102,7 @@
 							<p>При наведении на карточку она следует за курсором</p>
 							<div class="card-code">
 								<b>Реализация</b>
-								<span>pointermove переводит координаты курсора в диапазон 0–1. Эти значения задают угол rotateX/rotateY в перспективе 700px; pointerleave сбрасывает наклон.</span>
+								<span>JS отслеживает позицию курсора в событии pointermove и изменяет transform.</span>
 								<code>rotateX и rotateY</code>
 							</div>
 						</article>
@@ -112,18 +113,11 @@
 							<p>При наведении на карточку по ней пробегает блик</p>
 							<div class="card-code">
 								<b>Реализация</b>
-								<span>::after содержит полупрозрачный градиент. На hover он сдвигается по X; overflow:hidden обрезает полосу по краям, а слой текста остаётся выше блика.</span>
+								<span>Анимированный градиент, реализованный через псевдоэлемент, проходит через карточку
+									при наведении.</span>
 								<code>translateX</code>
 							</div>
 						</article>
-					</div>
-					<div class="build-notes">
-						<p class="eyebrow">Как собрана работа</p>
-						<div class="build-notes-grid">
-							<article><span>01 / СТРУКТУРА</span><h3>Семантическая разметка</h3><p>Страница разделена на самостоятельные секции с якорями. Навигация ведёт к ним, а на узком экране превращается в раскрываемое меню с aria-expanded.</p></article>
-							<article><span>02 / ДВИЖЕНИЕ</span><h3>CSS и GSAP по задаче</h3><p>CSS отвечает за hover, фокус, свечение и блик. GSAP управляет последовательностями, прокруткой через ScrollTrigger и значениями SVG; prefers-reduced-motion сокращает движение.</p></article>
-							<article><span>03 / СЦЕНА</span><h3>Рендеринг Three.js</h3><p>ES-модули подключают GSAP и Three.js. Сцена собирается из геометрии, материалов, камеры и света; ResizeObserver подстраивает рендерер под размер контейнера.</p></article>
-						</div>
 					</div>
 				</div>
 			</section>
@@ -171,7 +165,7 @@
 						<span class="explain-mark">SVG</span>
 						<p>
 							<b>Реализация</b>
-							Каждый индикатор — SVG-круг с фоновым треком и цветным прогрессом. <code>pathLength="100"</code> задаёт условную длину в 100 единиц: GSAP меняет <code>stroke-dashoffset</code> на разницу между 100 и выбранным процентом. Кнопки передают в функцию разные массивы значений, а подпись и дуга обновляются вместе.
+							Каждый индикатор размечен в SVG двумя кругами: track — неподвижная шкала, progress — цветная дуга. Атрибут <code>pathLength="100"</code> нормализует длину дуги до 100 единиц, поэтому проценты можно напрямую переводить в длину штриха. CSS задаёт <code>stroke-dasharray: 100</code> и начальное смещение 100 — так дуга скрыта; SVG повёрнут на четверть оборота, чтобы отсчёт начинался сверху, а круглые окончания штриха смягчают линию. При выборе набора JavaScript берёт три значения из соответствующего массива, обновляет подписи и через GSAP меняет <code>stroke-dashoffset</code> на <code>100 − процент</code>. Выбранная кнопка получает active и <code>aria-pressed</code>; значения находятся внутри области <code>aria-live</code>, а при <code>prefers-reduced-motion</code> длительность анимации становится нулевой.
 						</p>
 					</div>
 				</div>
@@ -194,7 +188,8 @@
 					</div>
 					<div class="scene-info">
 						<div class="scene-explanation"><span class="explain-mark">3D</span>
-							<p><b>Реализация</b> Three.js создаёт сцену, перспективную камеру, источники света и три Mesh из икосаэдра, узла Тора и октаэдра. OrbitControls отвечает за вращение сцены мышью и касанием. В renderer.setAnimationLoop время Clock умножается на выбранную скорость и обновляет поворот каждой фигуры; кнопка паузы останавливает вращение, а ResizeObserver пересчитывает размер камеры и canvas при изменении контейнера.</p>
+							<p><b>Как сделано</b> Three.js рисует геометрию в WebGL-canvas. OrbitControls добавляет
+								вращение мышью, а цикл рендеринга обновляет сцену и поворот объектов.</p>
 						</div>
 						<div class="scene-controls"><label for="speed">Скорость вращения <output
 									id="speed-value">0,5×</output></label><input id="speed" type="range" min="0" max="2"

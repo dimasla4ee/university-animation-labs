@@ -371,7 +371,7 @@ input {
     position: relative;
     display: flex;
     flex-direction: column;
-    min-height: 320px;
+    min-height: 284px;
     padding: 22px;
     border: 1px solid #ffffff12;
     background: #1b1d24;
@@ -428,7 +428,7 @@ input {
 
 .card-code {
     position: relative;
-    flex: 0 0 132px;
+    flex: 0 0 100px;
     width: 100%;
     margin-top: auto;
     padding-top: 13px;
@@ -1435,59 +1435,5 @@ body {
         background: #fff;
         border-color: #20221d16;
         box-shadow: 0 12px 32px #25271914
-    }
-}
-
-.build-notes {
-    margin-top: 64px
-}
-
-.build-notes > .eyebrow {
-    color: #527500;
-    margin-bottom: 16px
-}
-
-.build-notes-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px
-}
-
-.build-notes-grid article {
-    padding: 22px;
-    border: 1px solid #20221d13;
-    border-radius: 10px;
-    background: #ffffffa8
-}
-
-.build-notes-grid article > span {
-    color: #527500;
-    font: 9px var(--mono);
-    letter-spacing: .08em
-}
-
-.build-notes-grid h3 {
-    margin: 18px 0 9px;
-    color: #25271f;
-    font-size: 15px;
-    letter-spacing: -.03em
-}
-
-.build-notes-grid p {
-    margin: 0;
-    color: #666960;
-    font-size: 11px;
-    line-height: 1.75
-}
-
-@media(max-width:800px) {
-    .build-notes-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr))
-    }
-}
-
-@media(max-width:560px) {
-    .build-notes-grid {
-        grid-template-columns: 1fr
     }
 }
