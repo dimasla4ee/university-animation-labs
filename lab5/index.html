@@ -45,7 +45,7 @@
 						<div>
 							<h2>Анимации<br /><em>CSS/GSAP</em></h2>
 							<p class="section-intro">Все эффекты поддерживают клавиатурный фокус; при включённом
-						reduced motion движение сокращается.</p>
+								reduced motion движение сокращается.</p>
 						</div>
 					</div>
 					<div class="animation-grid">
@@ -54,8 +54,11 @@
 									class="motion-icon icon-reveal">▤</span></div>
 							<h3>Появление по скроллу</h3>
 							<p>Карточка входит в область просмотра</p>
-							<div class="card-code"><b>Как сделано</b><span>GSAP ScrollTrigger отслеживает секцию и
-									проявляет карточки по очереди.</span><code>ScrollTrigger · stagger</code></div>
+							<div class="card-code">
+								<b>Реализация</b>
+								<span>GSAP ScrollTrigger отслеживает видимость и добавляет класс is-visible.</span>
+								<code>ScrollTrigger</code>
+							</div>
 						</article>
 						<article class="animation-card card-lift" tabindex="0">
 							<div class="card-top"><span class="card-number">02</span><span
@@ -64,8 +67,8 @@
 							<p>При фокусе и наведении карточка поднимается</p>
 							<div class="card-code">
 								<b>Реализация</b>
-								<span>CSS transform поднимает карточку и накладывает тень при :focus-visible и
-									:hover.</span>
+								<span>CSS transform поднимает карточку
+									и накладывает тень при :focus-visible и :hover.</span>
 								<code>translateY и ease-in-out</code>
 							</div>
 						</article>
@@ -74,33 +77,45 @@
 									class="motion-icon icon-spring">↝</span></div>
 							<h3>Пружинящий отклик</h3>
 							<p>При нажатии на карточку она подпрыгивает</p>
-							<div class="card-code"><b>Как сделано</b><span>GSAP запускает короткую последовательность
-									scale с упругим easing.</span><code>gsap · back.out</code></div>
+							<div class="card-code">
+								<b>Реализация</b>
+								<span>GSAP изменяет scale карточки с упругим easing.</span>
+								<code>ease: "back.out"</code>
+							</div>
 						</article>
 						<article class="animation-card card-glow" tabindex="0">
 							<div class="card-top"><span class="card-number">04</span><span
 									class="motion-icon icon-glow">✳</span></div>
 							<h3>Световой след</h3>
-							<p>При наведении появляется свечение</p>
-							<div class="card-code"><b>Как сделано</b><span>Псевдоэлемент с градиентом плавно меняет
-									opacity и положение.</span><code>CSS · radial-gradient</code></div>
+							<p>При наведении на карточку появляется свечение</p>
+							<div class="card-code">
+								<b>Реализация</b>
+								<span>Псевдоэлемент с градиентом плавно меняет opacity c 0 на 1 при наведении.</span>
+								<code>radial-gradient</code>
+							</div>
 						</article>
 
 						<article class="animation-card card-tilt" tabindex="0">
 							<div class="card-top"><span class="card-number">05</span><span
 									class="motion-icon icon-tilt">◇</span></div>
 							<h3>Наклон к курсору</h3>
-							<p>Наведи — карточка последует за тобой</p>
-							<div class="card-code"><b>Как сделано</b><span>Координаты указателя задают CSS-переменные
-									для perspective-поворота.</span><code>rotateX · rotateY</code></div>
+							<p>При наведении на карточку она следует за курсором</p>
+							<div class="card-code">
+								<b>Реализация</b>
+								<span>JS отслеживает позицию курсора в событии pointermove и изменяет transform.</span>
+								<code>rotateX и rotateY</code>
+							</div>
 						</article>
 						<article class="animation-card card-shine" tabindex="0">
 							<div class="card-top"><span class="card-number">06</span><span
 									class="motion-icon icon-shine">✦</span></div>
 							<h3>Блик по поверхности</h3>
-							<p>Небольшая деталь — живой материал</p>
-							<div class="card-code"><b>Как сделано</b><span>Анимированный градиент проходит через
-									карточку при наведении.</span><code>background-position</code></div>
+							<p>При наведении на карточку по ней пробегает блик</p>
+							<div class="card-code">
+								<b>Реализация</b>
+								<span>Анимированный градиент, реализованный через псевдоэлемент, проходит через карточку при наведении.</span>
+								<code>translateX</code>
+							</div>
 						</article>
 					</div>
 				</div>

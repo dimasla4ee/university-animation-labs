@@ -72,7 +72,7 @@ if (window.matchMedia("(hover: hover)").matches && !reduceMotion) {
     const rect = tiltCard.getBoundingClientRect()
     const x = (event.clientX - rect.left) / rect.width
     const y = (event.clientY - rect.top) / rect.height
-    tiltCard.style.transform = `perspective(700px) rotateX(${(0.5 - y) * 8}deg) rotateY(${(x - 0.5) * 8}deg)`
+    tiltCard.style.transform = `perspective(700px) rotateX(${(0.5 - y) * 16}deg) rotateY(${(x - 0.5) * 16}deg)`
   })
   tiltCard.addEventListener("pointerleave", () => { tiltCard.style.transform = "" })
 }

@@ -106,7 +106,6 @@ input {
     position: relative;
     display: flex;
     align-items: center;
-    overflow: hidden
 }
 
 .hero-copy {
@@ -124,7 +123,6 @@ input {
     margin: 0 0 24px
 }
 
-.status-dot,
 .live-label i,
 .caption-dot {
     display: inline-block;
@@ -162,22 +160,24 @@ input {
     display: inline-flex;
     align-items: center;
     gap: 30px;
-    background: var(--lime);
-    color: #13150f;
+    background: #dff2a8;
+    color: #263600;
     border-radius: 6px;
     padding: 14px 18px;
     font-size: 13px;
     font-weight: 700;
-    transition: transform .2s, box-shadow .2s
-}
+    transition:
+        transform .2s,
+        box-shadow .2s;
 
-.hero-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 28px #d4fb6a30
-}
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 28px #52750025
+    }
 
-.hero-button span {
-    font-size: 18px
+    & span {
+        font-size: 18px
+    }
 }
 
 .hero-art {
@@ -468,98 +468,95 @@ input {
     cursor: pointer
 }
 
-.card-glow::before {
-    content: '';
-    position: absolute;
-    z-index: 0;
-    pointer-events: none;
-    width: 300px;
-    height: 280px;
-    left: var(--mx);
-    top: var(--my);
-    transform: translate(-50%, -50%);
-    background: radial-gradient(circle, #a99cff8c 0%, #b7aaff45 36%, transparent 72%);
-    opacity: 0;
-    transition: opacity .35s
-}
+.card-glow {
+    --hover-color: #a99cff8c;
 
-.card-glow > * {
-    position: relative;
-    z-index: 1
-}
+    &::before {
+        content: '';
+        position: absolute;
+        z-index: 0;
+        pointer-events: none;
+        width: 300px;
+        height: 280px;
+        left: var(--mx);
+        top: var(--my);
+        transform: translate(-50%, -50%);
+        background: radial-gradient(circle, var(--hover-color) 0%, #b7aaff45 36%, transparent 72%);
+        opacity: 0;
+        transition: opacity .35s
+    }
 
-.card-glow:hover::before,
-.card-glow:focus-visible::before {
-    opacity: 1
-}
+    &>* {
+        position: relative;
+        z-index: 1
+    }
 
-.card-glow:hover {
-    border-color: #a99cff70
+    &:hover::before,
+    &:focus-visible::before {
+        opacity: 1
+    }
+
+    &:hover {
+        border-color: var(--hover-color)
+    }
 }
 
 .card-reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity .65s ease, transform .65s cubic-bezier(.2, .8, .2, 1), border-color .3s
-}
+    --opacity: 0;
+    --y-offset: 28px;
 
-.card-reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0)
+    opacity: var(--opacity);
+    transform: translateY(var(--y-offset));
+    transition:
+        opacity .65s ease,
+        transform .65s cubic-bezier(.2, .8, .2, 1),
+        border-color .3s;
+
+    &.is-visible {
+        --opacity: 1;
+        --y-offset: 0;
+    }
 }
 
 .card-tilt {
     transform-style: preserve-3d;
-    transition: transform .15s ease-out, border-color .3s
+    transition:
+        transform .15s ease-out,
+        border-color .3s;
+
+    &:hover {
+        border-color: #789d2580
+    }
 }
 
-.card-tilt:hover {
-    border-color: #d4fb6a55
-}
+.card-shine {
+    &::after {
+        content: '';
+        position: absolute;
+        inset: -80% -40%;
+        z-index: 0;
+        pointer-events: none;
+        background: linear-gradient(115deg, transparent 42%, #ebebeb7a 49%, #b8b8b838 53%, transparent 60%);
+        transform: translateX(-75%) rotate(0deg);
+        opacity: .72;
+        transition:
+            transform .75s cubic-bezier(.2, .7, .2, 1),
+            opacity .3s
+    }
 
-.card-shine::after {
-    content: '';
-    position: absolute;
-    inset: -80% -40%;
-    z-index: 0;
-    pointer-events: none;
-    background: linear-gradient(115deg, transparent 42%, #dff2a87a 49%, #a99cff38 53%, transparent 60%);
-    transform: translateX(-75%) rotate(0deg);
-    opacity: .72;
-    transition: transform .75s cubic-bezier(.2,.7,.2,1), opacity .3s
-}
+    &>* {
+        position: relative;
+        z-index: 1
+    }
 
-.card-shine > * {
-    position: relative;
-    z-index: 1
-}
-
-.card-shine:hover::after,
-.card-shine:focus-visible::after {
-    transform: translateX(75%)
+    &:hover::after,
+    &:focus-visible::after {
+        transform: translateX(75%)
+    }
 }
 
 .card-lift:hover .motion-icon {
     transform: translate(2px, -2px)
-}
-
-.card-glow:hover .motion-icon {
-    color: var(--violet)
-}
-
-.card-tilt .motion-icon {
-    color: var(--violet)
-}
-
-.section-note {
-    margin: 24px 0 0;
-    color: #858894;
-    font-size: 11px
-}
-
-.section-note span {
-    color: var(--lime);
-    margin-right: 8px
 }
 
 .section-chart {
@@ -843,10 +840,13 @@ input {
 }
 
 @keyframes orbit-breathe {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: perspective(700px) rotateX(12deg) rotateY(-8deg) scaleX(.9) scaleY(.98);
         opacity: .58
     }
+
     50% {
         transform: perspective(700px) rotateX(12deg) rotateY(62deg) scaleX(.48) scaleY(1.03);
         opacity: 1
@@ -1206,15 +1206,6 @@ body {
     color: #65685f
 }
 
-.hero-button {
-    background: #dff2a8;
-    color: #263600
-}
-
-.hero-button:hover {
-    box-shadow: 0 8px 28px #52750025
-}
-
 .hero-foot {
     color: #777a72
 }
@@ -1320,29 +1311,9 @@ body {
     box-shadow: 0 16px 42px #25271914
 }
 
-.card-glow::before {
-    background: radial-gradient(circle, #a99cff9c 0%, #b7aaff4d 38%, transparent 72%)
-}
-
-.card-glow:hover {
-    border-color: #6858c570
-}
-
 .card-glow:hover .motion-icon,
 .card-tilt .motion-icon {
     color: #6858c5
-}
-
-.card-tilt:hover {
-    border-color: #789d2580
-}
-
-.section-note {
-    color: #696c64
-}
-
-.section-note span {
-    color: #527500
 }
 
 .section-chart {
