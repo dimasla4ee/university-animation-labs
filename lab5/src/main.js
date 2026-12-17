@@ -150,11 +150,13 @@ if (renderer) {
     roughness: 0.42,
     metalness: 0.08,
   })
-  const windowMaterial = new THREE.MeshStandardMaterial({
+  const windowMaterial = new THREE.MeshPhysicalMaterial({
     color: 0x79d8cf,
     emissive: 0x174d46,
-    roughness: 0.24,
-    metalness: 0.12,
+    roughness: 0.16,
+    metalness: 0.08,
+    clearcoat: 0.9,
+    clearcoatRoughness: 0.12,
   })
 
   // Квадратный корпус и четырёхгранная пирамида, немного заходящая на стены.
@@ -167,22 +169,18 @@ if (renderer) {
   roof.position.y = 1.62
   house.add(roof)
 
-  // На каждой вертикальной грани размещены два круглых окна.
-  const windowGeometry = new THREE.CircleGeometry(0.22, 32)
+  // По одному выпуклому окну точно в центре каждой вертикальной стены.
+  // Сфера частично утоплена в корпус, поэтому снаружи видна её выпуклая часть.
+  const windowGeometry = new THREE.SphereGeometry(0.24, 32, 24)
   const windowSpecs = [
-    { x: -0.56, z: 1.012, rotationY: 0 },
-    { x: 0.56, z: 1.012, rotationY: 0 },
-    { x: -0.56, z: -1.012, rotationY: Math.PI },
-    { x: 0.56, z: -1.012, rotationY: Math.PI },
-    { x: 1.012, z: -0.56, rotationY: Math.PI / 2 },
-    { x: 1.012, z: 0.56, rotationY: Math.PI / 2 },
-    { x: -1.012, z: -0.56, rotationY: -Math.PI / 2 },
-    { x: -1.012, z: 0.56, rotationY: -Math.PI / 2 },
+    { x: 0, z: 0.91 },
+    { x: 0, z: -0.91 },
+    { x: 0.91, z: 0 },
+    { x: -0.91, z: 0 },
   ]
-  windowSpecs.forEach(({ x, z, rotationY }) => {
+  windowSpecs.forEach(({ x, z }) => {
     const windowMesh = new THREE.Mesh(windowGeometry, windowMaterial)
-    windowMesh.position.set(x, 0.22, z)
-    windowMesh.rotation.y = rotationY
+    windowMesh.position.set(x, 0, z)
     house.add(windowMesh)
   })
 
