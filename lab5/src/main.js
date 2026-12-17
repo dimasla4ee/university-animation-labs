@@ -63,16 +63,8 @@ springCard.addEventListener("keydown", (event) => {
     springEffect()
   }
 })
-// Свечение перемещается вслед за указателем, а не остаётся неподвижным пятном.
-const glowCard = document.querySelector(".card-glow")
-if (window.matchMedia("(hover: hover)").matches) {
-  glowCard.addEventListener("pointermove", (event) => {
-    const rect = glowCard.getBoundingClientRect()
-    glowCard.style.setProperty("--mx", `${event.clientX - rect.left}px`)
-    glowCard.style.setProperty("--my", `${event.clientY - rect.top}px`)
-  })
-}
-
+// Подсветка на карточке остаётся мягким свечением при наведении,
+// без перемещения за курсором.
 // Небольшой tilt-эффект следует за указателем, но не включается на touch.
 const tiltCard = document.querySelector(".card-tilt")
 if (window.matchMedia("(hover: hover)").matches && !reduceMotion) {
