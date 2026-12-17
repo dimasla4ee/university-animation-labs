@@ -126,7 +126,7 @@
 				<div class="shell">
 					<div class="section-heading">
 						<div>
-							<h2>Круговые<br /><em>диаграммы.</em></h2>
+							<h2>Круговые<br /><em>диаграммы</em></h2>
 						</div>
 					</div>
 					<div class="chart-panel">
@@ -165,7 +165,16 @@
 						<span class="explain-mark">SVG</span>
 						<p>
 							<b>Реализация</b>
-							Каждый индикатор размечен в SVG двумя кругами: track — неподвижная шкала, progress — цветная дуга. Атрибут <code>pathLength="100"</code> нормализует длину дуги до 100 единиц, поэтому проценты можно напрямую переводить в длину штриха. CSS задаёт <code>stroke-dasharray: 100</code> и начальное смещение 100 — так дуга скрыта; SVG повёрнут на четверть оборота, чтобы отсчёт начинался сверху, а круглые окончания штриха смягчают линию. При выборе набора JavaScript берёт три значения из соответствующего массива, обновляет подписи и через GSAP меняет <code>stroke-dashoffset</code> на <code>100 − процент</code>. Выбранная кнопка получает active и <code>aria-pressed</code>; значения находятся внутри области <code>aria-live</code>, а при <code>prefers-reduced-motion</code> длительность анимации становится нулевой.
+							Каждый индикатор размечен в SVG двумя кругами: track — неподвижная шкала, progress — цветная
+							дуга. Атрибут <code>pathLength="100"</code> нормализует длину дуги до 100 единиц, поэтому
+							проценты можно напрямую переводить в длину штриха. CSS задаёт
+							<code>stroke-dasharray: 100</code> и начальное смещение 100 — так дуга скрыта; SVG повёрнут
+							на четверть оборота, чтобы отсчёт начинался сверху, а круглые окончания штриха смягчают
+							линию. При выборе набора JavaScript берёт три значения из соответствующего массива,
+							обновляет подписи и через GSAP меняет <code>stroke-dashoffset</code> на
+							<code>100 − процент</code>. Выбранная кнопка получает active и <code>aria-pressed</code>;
+							значения находятся внутри области <code>aria-live</code>, а при
+							<code>prefers-reduced-motion</code> длительность анимации становится нулевой.
 						</p>
 					</div>
 				</div>
@@ -175,24 +184,34 @@
 				<div class="shell">
 					<div class="section-heading">
 						<div>
-							<p class="eyebrow">03 / Three.js</p>
-							<h2>Геометрия<br /><em>в движении.</em></h2>
+							<h2>3D с помощью<br /><em>WebGL</em></h2>
 						</div>
-						<p class="section-intro">Покрути сцену мышью или пальцем: кубический домик с пирамидальной крышей, тремя выпуклыми окнами-дисками и приподнятой дверью.</p>
 					</div>
 					<div class="scene-frame">
-						<div id="scene" aria-label="Интерактивный трёхмерный домик с тремя выпуклыми окнами и дверью"></div>
+						<div id="scene" aria-label="Интерактивный трёхмерный домик с тремя выпуклыми окнами и дверью">
+						</div>
 						<div class="scene-caption"><span><i class="caption-dot"></i> Интерактивная
 								сцена</span><span>Перетаскивай для вращения</span></div>
 					</div>
 					<div class="scene-info">
 						<div class="scene-explanation"><span class="explain-mark">3D</span>
-							<p><b>Как сделано</b> Корпус собран из BoxGeometry, крыша — четырёхгранная ConeGeometry. На трёх стенах установлены увеличенные выпуклые диски из LatheGeometry: профиль вращения задаёт им округлую лицевую часть и толстый край. На четвёртой стене вместо окна — дверь из скруглённого Shape, выдавленного через ExtrudeGeometry с фаской. Все детали входят в одну группу и вращаются вместе. OrbitControls даёт осматривать модель мышью или касанием; ползунок регулирует скорость поворота группы, кнопка приостанавливает анимацию.</p>
+							<p>
+								<b>Реализация</b>
+								Корпус собран из BoxGeometry, крыша — четырёхгранная ConeGeometry. На
+								трёх стенах установлены увеличенные выпуклые диски из LatheGeometry: профиль вращения
+								задаёт им округлую лицевую часть и толстый край. На четвёртой стене вместо окна — дверь
+								из скруглённого Shape, выдавленного через ExtrudeGeometry с фаской. Все детали входят в
+								одну группу и вращаются вместе. OrbitControls даёт осматривать модель мышью или
+								касанием; ползунок регулирует скорость поворота группы, кнопка приостанавливает
+								анимацию.
+							</p>
 						</div>
-						<div class="scene-controls"><label for="speed">Скорость вращения <output
-									id="speed-value">0,5×</output></label><input id="speed" type="range" min="0" max="2"
-								step="0.1" value="0.5" aria-label="Скорость вращения объектов" /><button id="pause"
-								type="button">Пауза</button></div>
+						<div class="scene-controls">
+							<label for="speed">Скорость вращения <output id="speed-value">0,5×</output></label>
+							<input id="speed" type="range" min="0" max="2" step="0.1" value="0.5"
+								aria-label="Скорость вращения объектов" />
+							<button id="pause" type="button">Пауза</button>
+						</div>
 					</div>
 				</div>
 			</section>
