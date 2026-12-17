@@ -46,9 +46,15 @@ if (!reduceMotion) {
 const springCard = document.querySelector(".card-spring")
 const springEffect = () => {
   if (reduceMotion) return
-  springCard.classList.remove("is-bouncing")
-  void springCard.offsetWidth
-  springCard.classList.add("is-bouncing")
+  gsap.fromTo(springCard, { scale: 1 }, {
+    scale: 1.055,
+    duration: 0.28,
+    ease: "back.out(2.4)",
+    yoyo: true,
+    repeat: 1,
+    overwrite: true,
+    transformOrigin: "center",
+  })
 }
 springCard.addEventListener("click", springEffect)
 springCard.addEventListener("keydown", (event) => {
@@ -57,7 +63,15 @@ springCard.addEventListener("keydown", (event) => {
     springEffect()
   }
 })
-springCard.addEventListener("animationend", () => springCard.classList.remove("is-bouncing"))
+// Свечение перемещается вслед за указателем, а не остаётся неподвижным пятном.
+const glowCard = document.querySelector(".card-glow")
+if (window.matchMedia("(hover: hover)").matches) {
+  glowCard.addEventListener("pointermove", (event) => {
+    const rect = glowCard.getBoundingClientRect()
+    glowCard.style.setProperty("--mx", `${event.clientX - rect.left}px`)
+    glowCard.style.setProperty("--my", `${event.clientY - rect.top}px`)
+  })
+}
 
 // Небольшой tilt-эффект следует за указателем, но не включается на touch.
 const tiltCard = document.querySelector(".card-tilt")
